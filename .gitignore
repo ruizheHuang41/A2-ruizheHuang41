@@ -1,0 +1,19 @@
+# Compiled class files
+bin/
+out/
+*.class
+
+# Editor and operating system files
+.DS_Store
+Thumbs.db
+
+# WakaTime keeps its own cache outside the project
+.wakatime/
+
+# Files that the demonstration writes when it runs
+A2-ruizheHuang41-park-backup.txt
+A2-ruizheHuang41-corrupted-backup.txt
+A2-ruizheHuang41-missing-backup.txt
+
+# The submission archive is built from the project files
+A2-ruizheHuang41.zip
