@@ -5,7 +5,7 @@ links and checking that the GenAI declaration describes exactly what was used.
 
 ---
 
-GitHub repository: <paste the repository link here>
+GitHub repository: https://github.com/ruizheHuang41/A2-ruizheHuang41
 
 Video link (OneDrive, shareable): <paste the video link here>
 

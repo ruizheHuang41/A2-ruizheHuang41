@@ -179,7 +179,8 @@ assessment period, and export it as `A2-ruizheHuang41-WakaTime.png` (or `.pdf`).
 
 ## GitHub
 
-The project is a normal Git repository. The usual workflow is:
+The project is a normal Git repository, and the repository for this assessment is
+https://github.com/ruizheHuang41/A2-ruizheHuang41 (private). The usual workflow is:
 
 ```bat
 git status
