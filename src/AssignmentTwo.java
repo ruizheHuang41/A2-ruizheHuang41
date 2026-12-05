@@ -5,6 +5,7 @@ import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Scanner;
 import java.util.concurrent.Callable;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
@@ -77,6 +78,52 @@ public class AssignmentTwo {
 
         System.out.println();
         System.out.println("End of the demonstration.");
+
+        // ===== Optional interactive console (added at the teacher's request) =====
+        offerInteractiveConsole(args);
+    }
+
+    /**
+     * Offers the optional interactive console after the scripted demonstration.
+     * The demonstration never needs input, so the console is opened only when the
+     * user asks for it: either by passing the argument "interactive" or by typing
+     * "i" at the prompt. When no keyboard input is available, the prompt is
+     * skipped and the program ends normally.
+     *
+     * @param args the command line arguments of the program
+     */
+    private static void offerInteractiveConsole(String[] args) {
+        boolean interactiveRequested = false; // true when the console was asked for on the command line
+        for (String argument : args) {
+            if ("interactive".equalsIgnoreCase(argument)) {
+                interactiveRequested = true;
+            }
+        }
+        Scanner consoleScanner = new Scanner(System.in); // the scanner that the console uses
+        if (interactiveRequested == false) {
+            System.out.println();
+            System.out.println("------------------------------------------------------------");
+            System.out.println("Optional interactive console:");
+            System.out.println("type i and press Enter to open it, or press Enter to finish.");
+            System.out.print("> ");
+            boolean inputAvailable;
+            try {
+                inputAvailable = consoleScanner.hasNextLine();
+            } catch (IllegalStateException exception) {
+                inputAvailable = false;
+            }
+            if (inputAvailable == false) {
+                System.out.println();
+                System.out.println("(No keyboard input is available, so the demonstration ends here.)");
+                return;
+            }
+            String answer = consoleScanner.nextLine().trim();
+            if (answer.equalsIgnoreCase("i") == false) {
+                System.out.println("(Interactive console skipped.)");
+                return;
+            }
+        }
+        new InteractiveConsole(consoleScanner).start();
     }
 
     /**

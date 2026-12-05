@@ -45,4 +45,5 @@ demonstration output that shows it. The output can be checked in
 | Part 8: the main thread waits for all of the work | `shutdown()` and `awaitTermination` | Part 8 prints "all tasks finished within ten seconds: true" and only then reports the total |
 | The main method is divided into eight commented parts | the eight `// ===== Part ... =====` comments in `AssignmentTwo.main` | The console prints the eight part headings in order |
 | Code style: Javadoc and inline comments | every source file | Each public class and method has Javadoc; non-obvious decisions have inline comments |
+| The code can also be used interactively (added in class) | `InteractiveConsole`, opened with `i` or the `interactive` argument | Menu adds a visitor, runs a cycle, inspects a ride, saves and restores; invalid input is reported and the menu continues |
 | WakaTime, GitHub, video and GenAI declaration | project files and external sites | `.wakatime-project`, the Git repository, the OneDrive video and `docs/Submission-Comments.md` |

@@ -39,7 +39,8 @@ A2-ruizheHuang41/
 |   |-- VisitorNameComparator.java  Orders visitors by name and then by identifier
 |   |-- ThemePark.java              Holds every attraction and counts distinct visitors
 |   |-- ParkFileStore.java          Saves the park to a text file and reads it back
-|   `-- ParkRestoreResult.java      Reports what a restore attempt managed to rebuild
+|   |-- ParkRestoreResult.java      Reports what a restore attempt managed to rebuild
+|   `-- InteractiveConsole.java     The optional menu that reads choices from the keyboard
 |-- .wakatime-project               The project name that WakaTime records
 |-- README.md
 `-- A2-ruizheHuang41.zip            The file that is uploaded to MySCU
@@ -62,6 +63,12 @@ javac -encoding UTF-8 -d bin src\*.java
 java -cp bin AssignmentTwo
 ```
 
+To open the optional interactive console directly, run:
+
+```bat
+java -cp bin AssignmentTwo interactive
+```
+
 The program needs Java 17 or newer. It was written and compiled with Java 26.
 
 ## How the classes work together
@@ -80,6 +87,7 @@ The program needs Java 17 or newer. It was written and compiled with Java 26.
 | `ThemePark` | Holds the attractions in a map keyed by identifier, reports how busy each one is, and counts the distinct visitors across the park. |
 | `ParkFileStore` | Writes the park to one text file and reads it back, reporting a missing file or a malformed line instead of crashing. |
 | `ParkRestoreResult` | Carries the rebuilt park together with the number of attractions, visitors and skipped lines. |
+| `InteractiveConsole` | The optional menu-driven console: shows the attractions, adds visitors, runs cycles, assigns operators, inspects rides and toilets, shows statistics, saves and restores. |
 | `AssignmentTwo` | Creates the objects and runs the scripted demonstration of all eight parts. |
 
 ## The eight part demonstration
@@ -111,6 +119,25 @@ The `main` method prints the following sections:
 8. **Part 8** - three attractions running at the same time on a pool of three
    worker threads, every one updating one park-wide tally, the main thread waiting
    for all of them, and the final total compared with the sum of the task results.
+
+## The optional interactive console
+
+The brief asks for a scripted demonstration with no user interface, and that is
+what `AssignmentTwo` runs. Because the unit also asked for an interactive version,
+`InteractiveConsole` adds an optional menu on top of the same park; it is opened
+only when the user asks for it, so the scripted run still finishes without input.
+
+Open it in one of two ways:
+
+- type `i` at the prompt printed after Part 8, or
+- run `java -cp bin AssignmentTwo interactive` (the second VS Code configuration,
+  `Run AssignmentTwo (interactive)`, does the same).
+
+The menu can show every attraction, show one attraction's waiting line and visit
+history, add a visitor, run one cycle, assign or remove an operator, inspect a ride
+or the toilet, show the park statistics, save the park and restore it. Every number
+and every value is checked, so a mistyped value is reported and the menu asks
+again. If the input ends, the console closes itself and the program ends normally.
 
 ## The collections and why they were chosen
 
@@ -169,6 +196,9 @@ returned.
   keeps its one good attraction and skips the four bad lines.
 - The concurrent run serves 12 visitors, and the park-wide tally equals the sum
   reported by the three tasks.
+- The interactive console was driven with a scripted sequence: add a visitor, run
+  a cycle, inspect a ride, save and restore. Invalid numbers and an invalid
+  visitor identifier were reported and the menu continued.
 
 ## WakaTime
 

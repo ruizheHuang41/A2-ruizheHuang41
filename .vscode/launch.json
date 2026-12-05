@@ -7,6 +7,14 @@
             "request": "launch",
             "mainClass": "AssignmentTwo",
             "console": "integratedTerminal"
+        },
+        {
+            "type": "java",
+            "name": "Run AssignmentTwo (interactive)",
+            "request": "launch",
+            "mainClass": "AssignmentTwo",
+            "args": ["interactive"],
+            "console": "integratedTerminal"
         }
     ]
 }
