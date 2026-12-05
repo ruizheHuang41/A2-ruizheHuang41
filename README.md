@@ -24,6 +24,7 @@ A2-ruizheHuang41/
 |   |-- 代码设计思路.docx            Word version of the same design notes
 |   |-- Assessment-Checklist.md     Every brief requirement mapped to its code and output
 |   |-- Video-Script.md             A five minute plan for the OOP video
+|   |-- Video-Script-English.md     Full English narration script for the video
 |   |-- 视频文案.md                  Chinese spoken script for the same video
 |   |-- Submission-Comments.md      The text that is pasted into the submission comments
 |   `-- demonstration-output.txt    The console output of one complete run
