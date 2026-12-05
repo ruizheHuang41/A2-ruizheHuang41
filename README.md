@@ -21,6 +21,7 @@ A2-ruizheHuang41/
 |-- docs/
 |   |-- Design-Decisions.md         Answers to the design considerations of Parts 1-8
 |   |-- 代码设计思路.md              Chinese design notes for the whole code base
+|   |-- 代码设计思路.docx            Word version of the same design notes
 |   |-- Assessment-Checklist.md     Every brief requirement mapped to its code and output
 |   |-- Video-Script.md             A five minute plan for the OOP video
 |   |-- Submission-Comments.md      The text that is pasted into the submission comments
