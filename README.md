@@ -71,6 +71,20 @@ java -cp bin AssignmentTwo interactive
 
 The program needs Java 17 or newer. It was written and compiled with Java 26.
 
+### If the program does not run
+
+VS Code compiles Java files with its own compiler and can leave a stale class in
+`bin` after a source file changes, which shows up as an `Unresolved compilation
+problem` at run time. Two files avoid this entirely:
+
+- `build.bat` deletes `bin` and compiles every source file with `javac`;
+- `run.bat` calls `build.bat` and then runs `AssignmentTwo`.
+
+Double-click `run.bat` to build and run without VS Code, or run it from a terminal
+with `run.bat interactive` to open the menu directly. The two VS Code launch
+configurations also run the `javac build` task before they start, so `F5` now
+rebuilds cleanly every time.
+
 ## How the classes work together
 
 | Class | Responsibility |
