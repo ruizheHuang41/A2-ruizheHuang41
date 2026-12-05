@@ -180,7 +180,7 @@ assessment period, and export it as `A2-ruizheHuang41-WakaTime.png` (or `.pdf`).
 ## GitHub
 
 The project is a normal Git repository, and the repository for this assessment is
-https://github.com/ruizheHuang41/A2-ruizheHuang41 (private). The usual workflow is:
+https://github.com/ruizheHuang41/A2-ruizheHuang41 (public). The usual workflow is:
 
 ```bat
 git status
@@ -190,8 +190,8 @@ git push
 ```
 
 Write a short and clear message for every commit and commit after each small step,
-so the history shows how the project grew. A private repository is fine, as long
-as the tutor and the unit assessor are invited as collaborators.
+so the history shows how the project grew. The repository is public, so the tutor
+and the unit assessor can read it without an invitation.
 
 ## Submission checklist
 
