@@ -59,7 +59,7 @@ The `.vscode/launch.json` file already points to the `AssignmentTwo` class, so
 ## How to run the program in a terminal
 
 ```bat
-javac -encoding UTF-8 -d bin src\*.java
+javac --release 17 -encoding UTF-8 -d bin src\*.java
 java -cp bin AssignmentTwo
 ```
 
@@ -69,7 +69,8 @@ To open the optional interactive console directly, run:
 java -cp bin AssignmentTwo interactive
 ```
 
-The program needs Java 17 or newer. It was written and compiled with Java 26.
+The program needs Java 17 or newer. The sources are compiled for Java 17 with JDK
+26, so the classes also run on the Java 25 runtime that the VS Code debugger uses.
 
 ### If the program does not run
 
@@ -206,7 +207,7 @@ returned.
 
 ## What was tested
 
-- `javac -encoding UTF-8 -Xlint:all -d bin src\*.java` compiles with no warnings.
+- `javac --release 17 -encoding UTF-8 -Xlint:all -d bin src\*.java` compiles with no warnings.
 - One complete run is saved in `docs/demonstration-output.txt`.
 - All ten round-trip comparisons in Part 7 report `MATCH`.
 - The missing file and the corrupted file are both reported; the corrupted file
