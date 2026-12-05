@@ -84,11 +84,10 @@ public class AssignmentTwo {
     }
 
     /**
-     * Offers the optional interactive console after the scripted demonstration.
-     * The demonstration never needs input, so the console is opened only when the
-     * user asks for it: either by passing the argument "interactive" or by typing
-     * "i" at the prompt. When no keyboard input is available, the prompt is
-     * skipped and the program ends normally.
+     * Opens the optional interactive console only when the program is started with
+     * the argument "interactive". Without the argument the scripted demonstration
+     * ends by itself, exactly as it did before the console was added, so pressing
+     * Run in an editor needs no keyboard input at all.
      *
      * @param args the command line arguments of the program
      */
@@ -99,31 +98,13 @@ public class AssignmentTwo {
                 interactiveRequested = true;
             }
         }
-        Scanner consoleScanner = new Scanner(System.in); // the scanner that the console uses
         if (interactiveRequested == false) {
             System.out.println();
-            System.out.println("------------------------------------------------------------");
-            System.out.println("Optional interactive console:");
-            System.out.println("type i and press Enter to open it, or press Enter to finish.");
-            System.out.print("> ");
-            boolean inputAvailable;
-            try {
-                inputAvailable = consoleScanner.hasNextLine();
-            } catch (IllegalStateException exception) {
-                inputAvailable = false;
-            }
-            if (inputAvailable == false) {
-                System.out.println();
-                System.out.println("(No keyboard input is available, so the demonstration ends here.)");
-                return;
-            }
-            String answer = consoleScanner.nextLine().trim();
-            if (answer.equalsIgnoreCase("i") == false) {
-                System.out.println("(Interactive console skipped.)");
-                return;
-            }
+            System.out.println("The demonstration is complete. For the optional menu, run the");
+            System.out.println("\"Run AssignmentTwo (interactive)\" configuration or pass the argument: interactive");
+            return;
         }
-        new InteractiveConsole(consoleScanner).start();
+        new InteractiveConsole(new Scanner(System.in)).start();
     }
 
     /**

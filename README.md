@@ -138,14 +138,17 @@ The `main` method prints the following sections:
 
 The brief asks for a scripted demonstration with no user interface, and that is
 what `AssignmentTwo` runs. Because the unit also asked for an interactive version,
-`InteractiveConsole` adds an optional menu on top of the same park; it is opened
-only when the user asks for it, so the scripted run still finishes without input.
+`InteractiveConsole` adds an optional menu on top of the same park. It is opened
+only when the program is started with the `interactive` argument, so the normal
+run ends by itself and needs no keyboard input at all.
 
 Open it in one of two ways:
 
-- type `i` at the prompt printed after Part 8, or
-- run `java -cp bin AssignmentTwo interactive` (the second VS Code configuration,
-  `Run AssignmentTwo (interactive)`, does the same).
+- choose the second VS Code configuration, `Run AssignmentTwo (interactive)`, or
+- run `java -cp bin AssignmentTwo interactive`.
+
+The default configuration, `Run AssignmentTwo`, runs the eight parts and then ends
+without asking for input.
 
 The menu can show every attraction, show one attraction's waiting line and visit
 history, add a visitor, run one cycle, assign or remove an operator, inspect a ride
