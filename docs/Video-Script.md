@@ -1,5 +1,8 @@
 # Video plan (maximum five minutes)
 
+A Chinese spoken script for the same recording is in `视频文案.md`; use that one if
+you present in Chinese. This file is the short English plan.
+
 This plan lists what to show and in which order. It is a rehearsal guide, not a
 script to read out, and the video must be recorded by the student. The brief asks
 for two things: each of the four pillars of object-oriented programming with a
