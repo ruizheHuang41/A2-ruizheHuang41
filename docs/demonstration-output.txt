@@ -1,6 +1,5 @@
 PROG2004 Object Oriented Programming - Assessment 2
 Theme park attraction and visitor management system
-A scripted demonstration in eight parts; every action is logged below.
 
 ============================================================
 Part 1 - Modelling the park's people
@@ -19,15 +18,12 @@ Visitors ordered by age, youngest first:
   2. Visitor: Mia Chen (ID 1001, age 22), ticket type: Day Pass
   3. Visitor: Liam Patel (ID 1002, age 31), ticket type: Annual Pass
   4. Visitor: Noah Brooks (ID 1004, age 45), ticket type: Family Pass
-Two visitor objects that describe the same person:
-  equals: true, hash codes equal: true
-An invalid identifier is rejected instead of being stored:
-  rejected: The identifier "12a3" must store digits only.
+Two objects for the same person: equals=true, same hash=true
+Invalid identifier rejected: The identifier "12a3" must store digits only.
 
 ============================================================
 Part 2 - Modelling the park's attractions and their capabilities
 ============================================================
-The attraction family and the facility:
 Ride 201 (Thunder Run)
   visitors per cycle: 3
   operator: none
@@ -44,33 +40,24 @@ Show 301 (Starlight Circus)
   cycles run today: 0
   show duration: 45 minutes
 Toilet 401 (North Gate) - open, inspection status: No inspection has been recorded today
-Assigning and removing an operator:
 [Ride 201 (Thunder Run)] Dana Lee (ID 501, Ride Operator) is now the operator.
 [Show 301 (Starlight Circus)] Omar Haddad (ID 502, Show Host) is now the operator.
-  the show operator is: Omar Haddad
+Show operator: Omar Haddad
 [Show 301 (Starlight Circus)] Omar Haddad (ID 502) is no longer the operator.
-  after removal the show operator is: none
+After removal: none
 [Show 301 (Starlight Circus)] Omar Haddad (ID 502, Show Host) is now the operator.
-Inspecting a ride, and showing that it is closed while the inspection runs:
-  ride open before the inspection: true
+Ride open before inspection: true
 [Ride 201 (Thunder Run)] is now closed for inspection by Grace Kim (ID 503).
-  ride open during the inspection: false
-  inspection status during the inspection: Inspection in progress by Grace Kim
-[Ride 201 (Thunder Run)] recorded the inspection result: "Passed - brakes and restraints checked".
-[Ride 201 (Thunder Run)] inspection finished and the ride is open again. Result: "Passed - brakes and restraints checked".
-  ride open after the inspection: true
-  inspection status after the inspection: Last inspection by Grace Kim: Passed - brakes and restraints checked
-Inspecting a toilet through the same contract:
-  toilet open before the inspection: true
+Ride during inspection: open=false, status=Inspection in progress by Grace Kim
+[Ride 201 (Thunder Run)] recorded the inspection result: "Passed - brakes and restraints".
+[Ride 201 (Thunder Run)] inspection finished and the ride is open again. Result: "Passed - brakes and restraints".
+Ride after inspection: open=true, status=Last inspection by Grace Kim: Passed - brakes and restraints
 [Toilet 401 (North Gate)] is now closed for inspection by Grace Kim (ID 503).
-  toilet open during the inspection: false
+Toilet during inspection: open=false
 [Toilet 401 (North Gate)] recorded the inspection result: "Clean and fully stocked".
 [Toilet 401 (North Gate)] inspection finished and the toilet is open again. Result: "Clean and fully stocked".
-  toilet open after the inspection: true
-  inspection status: Last inspection by Grace Kim: Clean and fully stocked
-A show is not inspectable, because it only has performers on a stage:
-  is the show inspectable? false
-One staff method inspects a ride and a toilet without knowing which is which:
+Toilet after inspection: open=true, status=Last inspection by Grace Kim: Clean and fully stocked
+Is a show inspectable? false
 [Ride 201 (Thunder Run)] is now closed for inspection by Grace Kim (ID 503).
 [Ride 201 (Thunder Run)] recorded the inspection result: "Passed the routine safety check".
 [Ride 201 (Thunder Run)] inspection finished and the ride is open again. Result: "Passed the routine safety check".
@@ -82,7 +69,6 @@ One staff method inspects a ride and a toilet without knowing which is which:
 Part 3 - The waiting line
 ============================================================
 [Ride 202 (Merry-Go-Round)] Dana Lee (ID 501, Ride Operator) is now the operator.
-Three visitors join the line in the order Mia, Liam, Ava:
 [Ride 202 (Merry-Go-Round)] Mia Chen (ID 1001) joined the waiting line at position 1.
 [Ride 202 (Merry-Go-Round)] Liam Patel (ID 1002) joined the waiting line at position 2.
 [Ride 202 (Merry-Go-Round)] Ava Nguyen (ID 1003) joined the waiting line at position 3.
@@ -90,21 +76,19 @@ Three visitors join the line in the order Mia, Liam, Ava:
   1. Visitor: Mia Chen (ID 1001, age 22), ticket type: Day Pass
   2. Visitor: Liam Patel (ID 1002, age 31), ticket type: Annual Pass
   3. Visitor: Ava Nguyen (ID 1003, age 19), ticket type: Day Pass
-The visitor who should be served next is removed from the front:
 [Ride 202 (Merry-Go-Round)] Mia Chen (ID 1001) is next in line and has been taken out to be served.
-  the visitor taken from the line is: Mia Chen (ID 1001)
+Served next: Mia Chen
 [Ride 202 (Merry-Go-Round)] waiting line (2 visitor(s)):
   1. Visitor: Liam Patel (ID 1002, age 31), ticket type: Annual Pass
   2. Visitor: Ava Nguyen (ID 1003, age 19), ticket type: Day Pass
-An empty line cannot give up a visitor:
 [Ride 213 (Quiet Coaster)] Dana Lee (ID 501, Ride Operator) is now the operator.
+An empty line cannot serve anybody:
 [Ride 213 (Quiet Coaster)] nobody is waiting, so there is no next visitor to serve.
 
 ============================================================
 Part 4 - The visit history
 ============================================================
 [Ride 204 (Haunted House)] Dana Lee (ID 501, Ride Operator) is now the operator.
-Recording visitors in the visit history (Mia is served twice):
 [Ride 204 (Haunted House)] recorded Mia Chen (ID 1001) in the visit history (total served today: 1).
 [Ride 204 (Haunted House)] recorded Liam Patel (ID 1002) in the visit history (total served today: 2).
 [Ride 204 (Haunted House)] recorded Ava Nguyen (ID 1003) in the visit history (total served today: 3).
@@ -116,12 +100,12 @@ Recording visitors in the visit history (Mia is served twice):
   - Visitor: Ava Nguyen (ID 1003, age 19), ticket type: Day Pass
   - Visitor: Mia Chen (ID 1001, age 22), ticket type: Day Pass
   - Visitor: Mia Chen (ID 1005, age 27), ticket type: Day Pass
-Searching for visitors in the history:
+Searching the history:
 [Ride 204 (Haunted House)] has served Mia Chen (ID 1001): true.
 [Ride 204 (Haunted House)] has served Mia Chen (ID 1001): true.
 [Ride 204 (Haunted House)] has served Noah Brooks (ID 1004): false.
-  the history holds 5 record(s).
-The same history presented in the two extra orders:
+Visitors in the history: 5
+The same history in two extra orders:
 [Ride 204 (Haunted House)] visit history sorted by age, youngest first:
   - Visitor: Ava Nguyen (ID 1003, age 19), ticket type: Day Pass
   - Visitor: Mia Chen (ID 1001, age 22), ticket type: Day Pass
@@ -134,7 +118,7 @@ The same history presented in the two extra orders:
   - Visitor: Mia Chen (ID 1001, age 22), ticket type: Day Pass
   - Visitor: Mia Chen (ID 1001, age 22), ticket type: Day Pass
   - Visitor: Mia Chen (ID 1005, age 27), ticket type: Day Pass
-The history itself is still in the order of service:
+The history keeps the service order:
 [Ride 204 (Haunted House)] visit history in the order served (5 visitor(s)):
   - Visitor: Mia Chen (ID 1001, age 22), ticket type: Day Pass
   - Visitor: Liam Patel (ID 1002, age 31), ticket type: Annual Pass
@@ -145,56 +129,51 @@ The history itself is still in the order of service:
 ============================================================
 Part 5 - Operating an attraction
 ============================================================
-A ride refuses to run when no operator is assigned:
+Ride without an operator:
 [Ride 205 (River Rapids)] refused to run a cycle: no operator is assigned.
 [Ride 205 (River Rapids)] Dana Lee (ID 501, Ride Operator) is now the operator.
-A ride refuses to run when nobody is waiting:
+Ride with an empty line:
 [Ride 205 (River Rapids)] refused to run a cycle: nobody is waiting in the line.
-Three visitors join the line, and the ride runs its first cycle:
 [Ride 205 (River Rapids)] Liam Patel (ID 1002) joined the waiting line at position 1.
 [Ride 205 (River Rapids)] Ava Nguyen (ID 1003) joined the waiting line at position 2.
 [Ride 205 (River Rapids)] Noah Brooks (ID 1004) joined the waiting line at position 3.
-  before the cycle: waiting 3, served 0, cycles 0.
+Before the cycle: waiting=3, served=0, cycles=0
 [Ride 205 (River Rapids)] served Liam Patel (ID 1002).
 [Ride 205 (River Rapids)] served Ava Nguyen (ID 1003).
 [Ride 205 (River Rapids)] cycle 1 finished: 2 visitor(s) served, 2 served today in total.
-  after the cycle: waiting 1, served 2, cycles 1.
+After the cycle: waiting=1, served=2, cycles=1
 [Ride 205 (River Rapids)] waiting line (1 visitor(s)):
   1. Visitor: Noah Brooks (ID 1004, age 45), ticket type: Family Pass
-A ride refuses to run while it is closed for an inspection:
 [Ride 205 (River Rapids)] is now closed for inspection by Grace Kim (ID 503).
+Ride while closed for inspection:
 [Ride 205 (River Rapids)] refused to run a cycle: the ride is closed for inspection.
-[Ride 205 (River Rapids)] recorded the inspection result: "Passed - water pumps checked".
-[Ride 205 (River Rapids)] inspection finished and the ride is open again. Result: "Passed - water pumps checked".
-After the inspection the ride serves the remaining visitor:
+[Ride 205 (River Rapids)] recorded the inspection result: "Passed - water pumps".
+[Ride 205 (River Rapids)] inspection finished and the ride is open again. Result: "Passed - water pumps".
 [Ride 205 (River Rapids)] served Noah Brooks (ID 1004).
 [Ride 205 (River Rapids)] cycle 2 finished: 1 visitor(s) served, 3 served today in total.
 [Ride 205 (River Rapids)] visit history in the order served (3 visitor(s)):
   - Visitor: Liam Patel (ID 1002, age 31), ticket type: Annual Pass
   - Visitor: Ava Nguyen (ID 1003, age 19), ticket type: Day Pass
   - Visitor: Noah Brooks (ID 1004, age 45), ticket type: Family Pass
-[Ride 205 (River Rapids)] waiting line (0 visitor(s)):
-  (the waiting line is empty)
-  final counts: waiting 0, served 3, cycles 2.
-A show refuses to run without an operator:
+Show without an operator:
 [Show 302 (Sunset Parade)] refused to run a cycle: no operator is assigned.
 [Show 302 (Sunset Parade)] Omar Haddad (ID 502, Show Host) is now the operator.
-A show performs even when nobody is waiting:
+Show with an empty house:
 [Show 302 (Sunset Parade)] cycle 1 ran to an empty house: 0 visitors served.
 [Show 302 (Sunset Parade)] Sofia Rossi (ID 1007) joined the waiting line at position 1.
 [Show 302 (Sunset Parade)] served Sofia Rossi (ID 1007).
 [Show 302 (Sunset Parade)] cycle 2 finished: 1 visitor(s) served, 1 served today in total.
 [Show 302 (Sunset Parade)] visit history in the order served (1 visitor(s)):
   - Visitor: Sofia Rossi (ID 1007, age 28), ticket type: Day Pass
-  the show has run 2 cycle(s) today.
+The show has run 2 cycle(s).
 
 ============================================================
 Part 6 - Managing the park
 ============================================================
-Registering three attractions, and refusing a duplicate identifier:
 [Park] registered Ride 206 (Dragon Coaster).
 [Park] registered Show 303 (Magic Show).
 [Park] registered Ride 207 (Tea Cups).
+Registering the same identifier again:
 [Park] cannot register Ride 206 (Dragon Coaster): identifier 206 is already in use.
 [Ride 206 (Dragon Coaster)] Dana Lee (ID 501, Ride Operator) is now the operator.
 [Show 303 (Magic Show)] Omar Haddad (ID 502, Show Host) is now the operator.
@@ -217,15 +196,14 @@ Registering three attractions, and refusing a duplicate identifier:
 [Ride 207 (Tea Cups)] Sofia Rossi (ID 1007) joined the waiting line at position 1.
 [Ride 207 (Tea Cups)] served Sofia Rossi (ID 1007).
 [Ride 207 (Tea Cups)] cycle 1 finished: 1 visitor(s) served, 1 served today in total.
-Finding an attraction directly by its identifier:
+Finding an attraction by identifier:
 [Park] found Ride 206 (Dragon Coaster) by identifier 206.
 [Park] no attraction has the identifier 999.
-How busy each attraction has been:
 [Park] attraction report (3 attraction(s)):
   Ride 206 (Dragon Coaster): 4 seat(s) served, 2 cycle(s) run, 0 waiting, operator Dana Lee
   Show 303 (Magic Show): 2 seat(s) served, 1 cycle(s) run, 0 waiting, operator Omar Haddad
   Ride 207 (Tea Cups): 1 seat(s) served, 1 cycle(s) run, 0 waiting, operator Grace Kim
-Counting different visitors across the whole park (Mia visited two attractions):
+Mia visited two attractions, so seats and people differ:
 [Park] distinct visitors served today: 6 (seat count across all attractions: 7).
 
 ============================================================
@@ -245,10 +223,9 @@ Part 7 - Backing up and restoring the park
 [Ride 208 (Wild Mouse)] Noah Brooks (ID 1004) joined the waiting line at position 1.
 [Show 304 (Fireworks)] recorded Ava Nguyen (ID 1003) in the visit history (total served today: 1).
 [Show 304 (Fireworks)] Emma Wilson (ID 1011) joined the waiting line at position 1.
-Saving the park to one text file:
+Saving the park:
 [Backup] saved 2 attraction(s), 2 waiting visitor(s) and 5 history visitor(s) to "A2-ruizheHuang41-park-backup.txt".
-  save succeeded: true
-Reading the file into a fresh park:
+  saved: true
 [Ride 208 (Wild Mouse)] Dana Lee (ID 501, Ride Operator) is now the operator.
 [Ride 208 (Wild Mouse)] restored the cycle count to 1.
 [Park] registered Ride 208 (Wild Mouse).
@@ -263,22 +240,21 @@ Reading the file into a fresh park:
 [Show 304 (Fireworks)] Emma Wilson (ID 1011) joined the waiting line at position 1.
 [Show 304 (Fireworks)] recorded Ava Nguyen (ID 1003) in the visit history (total served today: 1).
 [Backup] Restored 2 attraction(s) and 7 queue or history visitor(s); skipped 0 line(s).
-  file read: true, attractions restored: 2, visitors restored: 7, lines skipped: 0
-  comparing the original park with the restored park:
-    ride name: expected Wild Mouse, actual Wild Mouse -> MATCH
-    ride visitors per cycle: expected 2, actual 2 -> MATCH
-    ride cycles: expected 1, actual 1 -> MATCH
-    ride operator: expected 501, actual 501 -> MATCH
-    ride waiting visitor ids: expected [1004], actual [1004] -> MATCH
-    ride history visitor ids: expected [1001, 1002, 1009, 1010], actual [1001, 1002, 1009, 1010] -> MATCH
-    show operator: expected 502, actual 502 -> MATCH
-    show waiting visitor ids: expected [1011], actual [1011] -> MATCH
-    show history visitor ids: expected [1003], actual [1003] -> MATCH
-    show cycles: expected 0, actual 0 -> MATCH
-Trying to read a file that does not exist:
+  restored 2 attraction(s), 7 visitor(s), skipped 0 line(s)
+  ride name: expected Wild Mouse, actual Wild Mouse -> MATCH
+  ride batch size: expected 2, actual 2 -> MATCH
+  ride cycles: expected 1, actual 1 -> MATCH
+  ride operator: expected 501, actual 501 -> MATCH
+  ride waiting ids: expected [1004], actual [1004] -> MATCH
+  ride history ids: expected [1001, 1002, 1009, 1010], actual [1001, 1002, 1009, 1010] -> MATCH
+  show operator: expected 502, actual 502 -> MATCH
+  show waiting ids: expected [1011], actual [1011] -> MATCH
+  show history ids: expected [1003], actual [1003] -> MATCH
+  show cycles: expected 0, actual 0 -> MATCH
+Missing file:
 [Backup] the file "A2-ruizheHuang41-missing-backup.txt" does not exist, so there is nothing to restore.
-  file read: false, attractions restored: 0, message: The backup file does not exist.
-Trying to read a file that contains malformed lines:
+  read=false, attractions=0
+Corrupted file:
 [Ride 211 (Broken Coaster)] restored the cycle count to 1.
 [Park] registered Ride 211 (Broken Coaster).
 [Backup] line 2 was skipped: an ATTRACTION record needs 11 values but the line had 4 (the line was "ATTRACTION,RIDE,212,Bad Line").
@@ -287,8 +263,7 @@ Trying to read a file that contains malformed lines:
 [Backup] line 5 was skipped: the visitor age "twenty" is not a whole number (the line was "QUEUE,211,1002,Liam Patel,twenty,Day Pass").
 [Backup] line 6 was skipped: the attraction 999 has not been read yet (the line was "QUEUE,999,1003,Ava Nguyen,19,Day Pass").
 [Backup] Restored 1 attraction(s) and 1 queue or history visitor(s); skipped 4 line(s).
-  attractions restored: 1, visitors restored: 1, lines skipped: 4
-  the good attraction survived the bad lines: true
+  attractions=1, visitors=1, skipped=4, good attraction survived=true
 
 ============================================================
 Part 8 - Running the park concurrently
@@ -311,40 +286,35 @@ Part 8 - Running the park concurrently
 [Ride 210 (Tea Cups)] Jack Thompson (ID 1110) joined the waiting line at position 4.
 [Show 305 (Laser Show)] Lucas Meyer (ID 1111) joined the waiting line at position 1.
 [Show 305 (Laser Show)] Mia Chen (ID 1112) joined the waiting line at position 2.
-Starting the concurrent run with three worker threads.
-  every attraction updates the same park-wide tally as it serves visitors, so the messages below are interleaved.
-  visitors served across the park: 0
+Three attractions run at the same time:
+[Show 305 (Laser Show)] served Lucas Meyer (ID 1111).
+[Show 305 (Laser Show)] served Mia Chen (ID 1112).
+[Show 305 (Laser Show)] cycle 1 finished: 2 visitor(s) served, 2 served today in total.
+[Ride 210 (Tea Cups)] served Hana Sato (ID 1107).
 [Ride 209 (Comet)] served Mia Chen (ID 1101).
+[Ride 210 (Tea Cups)] cycle 1 finished: 1 visitor(s) served, 1 served today in total.
 [Ride 209 (Comet)] served Liam Patel (ID 1102).
 [Ride 209 (Comet)] cycle 1 finished: 2 visitor(s) served, 2 served today in total.
-[Show 305 (Laser Show)] served Lucas Meyer (ID 1111).
-[Ride 210 (Tea Cups)] served Hana Sato (ID 1107).
-[Show 305 (Laser Show)] served Mia Chen (ID 1112).
-[Ride 210 (Tea Cups)] cycle 1 finished: 1 visitor(s) served, 1 served today in total.
-[Show 305 (Laser Show)] cycle 1 finished: 2 visitor(s) served, 2 served today in total.
 [Ride 209 (Comet)] served Ava Nguyen (ID 1103).
-[Show 305 (Laser Show)] cycle 2 ran to an empty house: 0 visitors served.
 [Ride 210 (Tea Cups)] served Omar Ali (ID 1108).
+[Show 305 (Laser Show)] cycle 2 ran to an empty house: 0 visitors served.
 [Ride 209 (Comet)] served Noah Brooks (ID 1104).
 [Ride 210 (Tea Cups)] cycle 2 finished: 1 visitor(s) served, 2 served today in total.
 [Ride 209 (Comet)] cycle 2 finished: 2 visitor(s) served, 4 served today in total.
+[Ride 210 (Tea Cups)] served Emma Wilson (ID 1109).
 [Ride 209 (Comet)] served Ethan Wu (ID 1105).
+[Concurrent] Show 305 (Laser Show) served 2 visitor(s) in its task.
+[Ride 210 (Tea Cups)] cycle 3 finished: 1 visitor(s) served, 3 served today in total.
 [Ride 209 (Comet)] served Sofia Rossi (ID 1106).
 [Ride 209 (Comet)] cycle 3 finished: 2 visitor(s) served, 6 served today in total.
-[Ride 210 (Tea Cups)] served Emma Wilson (ID 1109).
-[Ride 210 (Tea Cups)] cycle 3 finished: 1 visitor(s) served, 3 served today in total.
-[Concurrent] Show 305 (Laser Show) finished its task after serving 2 visitor(s).
-[Concurrent] Ride 209 (Comet) finished its task after serving 6 visitor(s).
 [Ride 210 (Tea Cups)] served Jack Thompson (ID 1110).
+[Concurrent] Ride 209 (Comet) served 6 visitor(s) in its task.
 [Ride 210 (Tea Cups)] cycle 4 finished: 1 visitor(s) served, 4 served today in total.
-[Concurrent] Ride 210 (Tea Cups) finished its task after serving 4 visitor(s).
-  all tasks finished within ten seconds: true
-  visitors served across the park: 12
-  the three tasks report 12 served visitor(s) in total.
-  the park-wide tally and the task total match: true
-  cycles run: comet 3, tea cups 4, laser show 2.
+[Concurrent] Ride 210 (Tea Cups) served 4 visitor(s) in its task.
+All tasks finished: true
+visitors served across the park: 12
+Tasks report 12 visitor(s); totals match: true
+Cycles: comet=3, cups=4, laser=2
 
 End of the demonstration.
-
-The demonstration is complete. For the optional menu, run the
-"Run AssignmentTwo (interactive)" configuration or pass the argument: interactive
+For the optional menu, use the interactive run configuration or pass the argument: interactive
