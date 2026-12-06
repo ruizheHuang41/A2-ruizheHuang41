@@ -7,7 +7,9 @@ links and checking that the GenAI declaration describes exactly what was used.
 
 GitHub repository: https://github.com/ruizheHuang41/A2-ruizheHuang41
 
-Video link (OneDrive, shareable): <paste the video link here>
+Video link (OneDrive, shareable): https://scuonline-my.sharepoint.com/:v:/g/personal/r_huang_15_student_scu_edu_au/IQBUBt-U6qLaR4yl4rXAyyoIAaJFyeEdAMRd4ZCOn8IBHQM?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=xwIlgi
+
+WakaTime report: A2-ruizheHuang41-WakaTime.png (attached to the submission)
 
 GenAI declaration
 
